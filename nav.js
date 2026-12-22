@@ -1,0 +1,36 @@
+const nav = document.querySelector('#menu');
+const toggle = document.querySelector('#toggle');
+const narrow = matchMedia('(max-width:58rem)');
+const links = [...nav.querySelectorAll('a')];
+const sections = links.map(a=>document.querySelector(a.hash));
+function showMenu(open){
+  nav.hidden = narrow.matches && !open;
+  toggle.hidden = !narrow.matches;
+  toggle.setAttribute('aria-expanded', String(!nav.hidden));
+}
+function current(){
+  const top = document.querySelector('header').offsetHeight + 45;
+  let index = 0;
+  sections.forEach((s,i)=>{ if (s.getBoundingClientRect().top <= top) index=i; });
+  if (innerHeight+scrollY >= document.documentElement.scrollHeight-2) {
+    const target = links.findIndex(a=>a.hash===location.hash);
+    index = target >= 0 && sections[target].getBoundingClientRect().top > 0 ? target : links.length-1;
+  }
+  links.forEach((a,i)=>{
+    if(i===index) a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+toggle.onclick=()=>showMenu(nav.hidden);
+document.addEventListener('click',e=>{
+  if(!toggle.contains(e.target)) showMenu(false);
+  const a = e.target.closest('a');
+  if(a && a.getAttribute('href')==='#live') document.querySelector('#live details').open=true;
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && narrow.matches && !nav.hidden){showMenu(false);toggle.focus();}
+});
+narrow.addEventListener('change',()=>showMenu(false));
+for(const ev of ['scroll','hashchange','load','resize']) addEventListener(ev,current,{passive:true});
+showMenu(false);
+current();

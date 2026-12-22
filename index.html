@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>李云阳 · 个人学术主页</title>
+  <meta name="description" content="李云阳，山东大学经济研究院理论经济学硕士研究生。研究方向包括产业组织、信息经济学与机制设计。">
+  <link rel="icon" href="landscape.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="nav.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#about-me">跳到正文</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top">个人主页</a>
+    <button id="toggle" hidden aria-expanded="false" aria-controls="menu">目录
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+    <nav id="menu" aria-label="主页目录">
+      <a href="#about-me" aria-current="location">个人简介</a>
+      <a href="#research">学术研究</a>
+      <a href="#news">学术动态</a>
+      <a href="#presentation">会议报告</a>
+      <a href="#teaching">教学经历</a>
+      <a href="#honors-and-awards">荣誉奖励</a>
+      <a href="#educations">教育经历</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap layout">
+  <aside aria-label="个人信息">
+    <!-- 若要换成个人照片，将下面的 landscape.svg 换成自己的照片文件名 -->
+    <img class="avatar" src="landscape.svg" width="178" height="178" alt="">
+    <div>
+      <h1>李云阳</h1>
+      <p class="affiliation">山东大学经济研究院<br>理论经济学硕士研究生</p>
+      <ul class="contact">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg>山东 · 济南</li>
+        <li><a href="mailto:liyunyang@mail.sdu.edu.cn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>liyunyang@mail.sdu.edu.cn</a></li>
+        <li><a href="cv.pdf" download="李云阳_学术简历.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2h10l6 6v14H4zM14 2v6h6M8 12h8M8 16h6"/></svg>下载简历</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <main>
+    <section id="about-me">
+      <h2>个人简介</h2>
+      <p>我是李云阳，现就读于山东大学经济研究院，攻读理论经济学硕士学位，师从郑捷教授。此前，我在河南大学国际商学院学习国际经济与贸易。</p>
+      <p>我主要运用微观经济理论研究数字市场中的企业决策。我关注平台竞争如何影响数据收集，人工智能如何改变商家的销售渠道选择，以及信息披露如何影响消费者的购买决策。</p>
+      <p class="fields"><strong>研究方向</strong>　产业组织、信息经济学、机制设计</p>
+      <p><a href="cv.pdf" target="_blank" rel="noopener">中文简历（PDF）</a></p>
+    </section>
+
+    <section id="research">
+      <h2>学术研究</h2>
+      <h3>已发表论文</h3>
+      <ul class="papers">
+        <li>
+          <a href="https://doi.org/10.1080/17567505.2025.2496559" target="_blank" rel="noopener noreferrer">Z 世代对古城旅游提出的挑战</a>
+          <div class="byline">《历史环境：政策与实践》，2025 年第 16 卷第 2 期，第 261–288 页。第二作者。</div>
+        </li>
+      </ul>
+      <h3>工作论文</h3>
+      <ul class="papers">
+        <!-- 每篇工作论文对应一个 li，点击标题可展开研究简介 -->
+        <li id="data">
+          <details>
+            <summary>网络外部性、隐私损耗与数字平台数据收集</summary>
+            <p>平台收集数据可以帮助商家提高收益，却也让消费者承担隐私损失。本文研究双边平台如何同时决定数据收集强度与商家收费，并考察何时市场竞争会导致数据收集过度或不足。</p>
+          </details>
+          <div class="byline">与郑捷合作</div>
+        </li>
+        <li id="live">
+          <details>
+            <summary>人工智能、主播激励与渠道选择</summary>
+            <p>制造商应当选择商家自播、网红直播、人工智能直播，还是只保留传统线上渠道？本文比较不同销售模式下的定价与收益，分析主播佣金、互动能力和技术成本如何影响渠道选择与社会福利。</p>
+          </details>
+          <div class="byline">与刘天圆、郑捷合作</div>
+        </li>
+        <li id="disclosure">
+          <details>
+            <summary>消费者私人信息、公共信息披露与跨渠道筛选</summary>
+            <p>消费者既可以在平台上购买，也可以直接向卖家购买。本文考察平台披露的信息如何改变消费者的选择，以及卖家面向不同渠道设计产品和价格时，何时愿意披露全部信息，何时只披露部分信息。</p>
+          </details>
+          <div class="byline">与郑捷合作</div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="news">
+      <h2>学术动态</h2>
+      <ul>
+        <li><time datetime="2026-11">2026 年 11 月</time> · 我在成都举行的中国信息经济学会第 38 届学术年会上报告了<a href="#live">《人工智能、主播激励与渠道选择》</a>。</li>
+      </ul>
+    </section>
+    <section id="presentation">
+      <h2>会议报告</h2>
+      <h3>2026 年</h3>
+      <ul class="talks">
+        <li>中国数字经济与管理学术会议暨中国信息经济学会第 38 届学术年会<span> · 成都，11 月</span>
+          <div class="byline">人工智能、主播激励与渠道选择</div></li>
+        <li>第十三届全国产业经济学研究生学术论坛<span> · 南昌，11 月</span>
+          <div class="byline">人工智能、主播激励与渠道选择（由合作者刘天圆报告）</div></li>
+        <li>第十二届中国组织经济学研讨会<span> · 济南，10 月</span>
+          <div class="byline">人工智能、主播激励与渠道选择</div></li>
+        <li>中国世界经济学会第五届数字经济论坛<span> · 郑州，5 月</span>
+          <div class="byline">网络外部性、隐私约束与数字平台数据收集</div></li>
+      </ul>
+    </section>
+    <section id="teaching">
+      <h2>教学经历</h2>
+      <ul><li>2026 年秋季 · 山东大学经济研究院，中高级微观经济学Ⅰ，课程助教。</li></ul>
+    </section>
+    <section id="honors-and-awards">
+      <h2>荣誉奖励</h2>
+      <h3>2025–2026 学年</h3>
+      <ul>
+        <li>山东大学研究生校园文化活动先进个人</li>
+        <li>“山大研究生”优秀媒体编辑奖</li>
+        <li>“山大研究生”优秀通讯员</li>
+      </ul>
+    </section>
+    <section id="educations">
+      <h2>教育经历</h2>
+      <ul>
+        <li>2025 年 9 月至今，山东大学经济研究院，理论经济学硕士在读。</li>
+        <li>2021 年 9 月至 2025 年 6 月，河南大学国际商学院，国际经济与贸易学士。</li>
+      </ul>
+    </section>
+    <footer><span>李云阳 · 山东大学经济研究院</span><a href="#top">返回顶部</a></footer>
+  </main>
+</div>
+</body>
+</html>
