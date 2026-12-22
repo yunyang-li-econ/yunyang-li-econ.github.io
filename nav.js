@@ -12,7 +12,7 @@ function current(){
   const top = document.querySelector('header').offsetHeight + 45;
   let index = 0;
   sections.forEach((s,i)=>{ if (s.getBoundingClientRect().top <= top) index=i; });
-  if (innerHeight+scrollY >= document.documentElement.scrollHeight-2) {
+  if (scrollY > 0 && innerHeight+scrollY >= document.documentElement.scrollHeight-2) {
     const target = links.findIndex(a=>a.hash===location.hash);
     index = target >= 0 && sections[target].getBoundingClientRect().top > 0 ? target : links.length-1;
   }
@@ -24,8 +24,6 @@ function current(){
 toggle.onclick=()=>showMenu(nav.hidden);
 document.addEventListener('click',e=>{
   if(!toggle.contains(e.target)) showMenu(false);
-  const a = e.target.closest('a');
-  if(a && a.getAttribute('href')==='#live') document.querySelector('#live details').open=true;
 });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape' && narrow.matches && !nav.hidden){showMenu(false);toggle.focus();}
