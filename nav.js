@@ -32,3 +32,24 @@ narrow.addEventListener('change',()=>showMenu(false));
 for(const ev of ['scroll','hashchange','load','resize']) addEventListener(ev,current,{passive:true});
 showMenu(false);
 current();
+
+// Justify single lines and final lines only when the text nearly fills the column.
+const blocks = [...document.querySelectorAll('main p, main li, .byline')];
+function alignFullLines(){
+  blocks.forEach(block=>block.classList.remove('full-line'));
+  const range = document.createRange();
+  const full = blocks.filter(block=>{
+    if(block.firstElementChild?.tagName==='P') return false;
+    range.selectNodeContents(block);
+    const byline = block.querySelector('.byline');
+    if(byline) range.setEndBefore(byline);
+    const line = Array.from(range.getClientRects()).filter(rect=>rect.width>0).pop();
+    if(!line) return false;
+    const box = block.getBoundingClientRect();
+    const threshold = block.matches('.citation') ? .9 : .8;
+    return line.right-box.left >= box.width*threshold;
+  });
+  full.forEach(block=>block.classList.add('full-line'));
+}
+new ResizeObserver(alignFullLines).observe(document.querySelector('main'));
+document.fonts.ready.then(alignFullLines);
