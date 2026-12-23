@@ -35,7 +35,8 @@ h1{font-size:1.55rem;letter-spacing:.065em;line-height:1.4;margin:1.05rem 0 .43r
 section+section{margin-top:1.85rem}
 h2{font-size:1.29rem;line-height:1.4;letter-spacing:.035em;margin-bottom:.75rem}
 #about-me h2{font-size:1.46rem;padding-bottom:.6rem;border-bottom:1px solid var(--line);margin-bottom:.78rem}
-#about-me p:first-of-type{max-width:53em;text-wrap:pretty}
+main p,main li{text-align:justify;text-align-last:start}
+#about-me p:first-of-type{text-wrap:pretty}
 #about-me p+p{margin-top:.48rem}
 .fields{margin-top:.7rem!important}
 h3{font-size:1.06rem;line-height:1.55;margin:.95rem 0 .42rem}
@@ -69,6 +70,7 @@ footer{border-top:1px solid var(--line);padding:1.2rem 0 2.4rem;margin-top:2.8re
  #about-me h2{font-size:1.3rem}
 }
 @media(max-width:37rem){
+ .citation[lang="en"]{hyphens:auto;hyphenate-limit-chars:7 3 3}
  aside{gap:4vw}
  .avatar{width:27vw}
  .contact{display:grid;grid-template-columns:auto auto;gap:.1rem .65rem;font-size:.875rem}
